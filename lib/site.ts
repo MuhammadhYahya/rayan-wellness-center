@@ -10,9 +10,9 @@ export const WHATSAPP_URL = 'https://wa.me/94762985339';
 export const WHATSAPP_BOOKING_URL =
   'https://wa.me/94762985339?text=Hi%20Rayan%2C%20I%27d%20like%20to%20book%20a%20session';
 
-// Google Business Profile "write a review" link (looks like https://g.page/r/XXXX/review).
-// Paste it between the quotes; the button on /reviews stays hidden while this is empty.
-export const GOOGLE_REVIEW_URL = '';
+// Google Business Profile listing (opens reviews; visitors can also leave one).
+// Built from the listing's CID so it's permanent. Empty hides the review buttons.
+export const GOOGLE_REVIEW_URL = 'https://www.google.com/maps?cid=9048964828986468069';
 
 export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/share/1FfTLPn4Zj/',
