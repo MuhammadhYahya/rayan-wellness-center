@@ -1,18 +1,18 @@
 // app/page.tsx
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 
 import Hero from '@/components/home/Hero';
 import Stats from '@/components/home/Stats';
 import ServicesGrid from '@/components/home/ServicesGrid';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
-import GoogleReviews from '@/components/reviews/GoogleReviews';
 import GalleryPreview from '@/components/home/GalleryPreview';
 import Footer from '@/components/layout/Footer';
 import { getCertificateCount, getServices } from '@/lib/sanity/queries';
 import {
   BUSINESS_NAME,
   EMAIL,
+  GOOGLE_REVIEW_URL,
   PHONE_TEL,
   SITE_URL,
   SOCIAL_LINKS,
@@ -57,7 +57,7 @@ export default async function Home() {
       <Stats certificateCount={certificateCount} />
       <ServicesGrid services={services} />
       <WhyChooseUs certificateCount={certificateCount} />
-      {/* Live Google reviews (Trustindex) */}
+      {/* Reviews */}
       <section aria-labelledby="reviews-title" className="bg-ivory py-[4.5rem] text-center lg:py-28">
         <div className="site-container">
           <p className="eyebrow-lines text-xs font-medium uppercase tracking-[0.22em] text-moss">
@@ -67,20 +67,33 @@ export default async function Home() {
             What Our Clients Say
           </h2>
           <p className="mx-auto mt-[1.125rem] max-w-[36rem] text-[clamp(1.0625rem,1.3vw,1.1875rem)] font-light leading-[1.85] text-charcoal/70">
-            Real reviews from our clients on Google.
+            Loved by athletes and wellness seekers across Sri Lanka — read their
+            stories, or see our reviews straight from Google.
           </p>
 
-          <div className="mt-11 text-left">
-            <GoogleReviews />
-          </div>
+          {GOOGLE_REVIEW_URL && (
+            <div className="mt-11 flex justify-center">
+              <a
+                href={GOOGLE_REVIEW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full bg-forest px-8 py-4 text-lg font-medium text-white transition hover:bg-forest/90"
+              >
+                <Star className="h-5 w-5" aria-hidden="true" />
+                See Our Reviews on Google
+              </a>
+            </div>
+          )}
 
-          <Link
-            href="/reviews"
-            className="mt-[1.875rem] inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-moss transition-colors hover:text-forest"
-          >
-            Read more reviews
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="mt-[1.875rem]">
+            <Link
+              href="/reviews"
+              className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-moss transition-colors hover:text-forest"
+            >
+              Read client reviews
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
