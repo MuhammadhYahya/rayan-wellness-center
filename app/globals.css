@@ -261,3 +261,15 @@ html:has(.solid-top-bar) .site-header::before {
     scroll-behavior: auto !important;
   }
 }
+
+/* Reviews page: cards fade and rise into place as they scroll into view
+   (classes are added by components/reviews/RevealGrid.tsx only when motion is allowed). */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.reveal-pending.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}

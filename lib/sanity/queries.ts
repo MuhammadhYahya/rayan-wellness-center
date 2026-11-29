@@ -89,7 +89,7 @@ function mapReview(review: Review): Review {
     ...review,
     rating: Math.max(1, Math.min(5, Math.round(review.rating))),
     imageUrl: review.image
-      ? urlForImage(review.image).width(240).height(240).fit('crop').url()
+      ? urlForImage(review.image).width(480).height(480).fit('crop').url()
       : undefined,
   };
 }

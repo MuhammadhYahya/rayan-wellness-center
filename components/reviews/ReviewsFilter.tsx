@@ -1,89 +1,54 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Filter } from 'lucide-react';
 
-import type { Service } from '@/lib/sanity/types';
+import { displayTitle } from '@/lib/service-display';
 
 type ReviewsFilterProps = {
-  services: Service[];
+  /** Treatments that have at least one review, with how many. */
+  options: { slug: string; title: string; count: number }[];
+  total: number;
   selectedService: string;
-  selectedServiceTitle: string | null;
 };
 
-export default function ReviewsFilter({
-  services,
-  selectedService,
-  selectedServiceTitle,
-}: ReviewsFilterProps) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const searchParams = useSearchParams();
-
-  const handleServiceChange = (value: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    if (value) {
-      params.set('service', value);
-    } else {
-      params.delete('service');
-    }
-
-    const queryString = params.toString();
-    router.push(queryString ? `${pathname}?${queryString}` : pathname);
-  };
+// Filter chips: "All" plus only the treatments that have reviews, each with its
+// count, so a filter never leads to an empty page. Phones: one row you can swipe.
+// Laptops: the chips wrap. The list stays where it is when a chip is tapped.
+export default function ReviewsFilter({ options, total, selectedService }: ReviewsFilterProps) {
+  const chip = (active: boolean) =>
+    `inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-[1.125rem] text-sm font-medium transition ${
+      active
+        ? 'border-forest bg-forest text-ivory'
+        : 'border-line bg-white text-forest hover:border-sage'
+    }`;
+  const count = (active: boolean) =>
+    `rounded-full px-2 py-0.5 text-xs ${active ? 'bg-line-dark text-ivory-muted' : 'bg-[#eef1ea] text-ink-muted'}`;
 
   return (
-    <>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center gap-2 rounded-full bg-ivory px-4 py-2 text-sm font-medium text-moss">
-          <Filter className="h-4 w-4" />
-          {selectedServiceTitle ? `Showing ${selectedServiceTitle}` : 'Showing all reviews'}
-        </div>
-
-        <label className="flex flex-col gap-2 md:hidden">
-          <span className="text-sm font-medium text-forest">Choose a service</span>
-          <select
-            value={selectedService}
-            onChange={(event) => handleServiceChange(event.target.value)}
-            className="rounded-2xl border border-sage/20 bg-ivory px-4 py-3 text-sm font-medium text-forest outline-none transition focus:border-moss"
-          >
-            <option value="">All reviews</option>
-            {services.map((service) => (
-              <option key={service._id} value={service.slug}>
-                {service.title}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className="mt-8 hidden flex-wrap gap-3 md:flex">
-        <Link
-          href="/reviews"
-          className={`rounded-full px-5 py-3 text-sm font-medium transition ${
-            !selectedService
-              ? 'bg-forest text-ivory'
-              : 'border border-sage/20 bg-ivory text-forest hover:bg-sage/10'
-          }`}
-        >
-          All reviews
-        </Link>
-        {services.map((service) => (
+    <nav
+      aria-label="Filter reviews by treatment"
+      className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:flex-wrap lg:overflow-visible"
+    >
+      <Link
+        href="/reviews"
+        scroll={false}
+        aria-current={!selectedService ? 'true' : undefined}
+        className={chip(!selectedService)}
+      >
+        All <span className={count(!selectedService)}>{total}</span>
+      </Link>
+      {options.map((option) => {
+        const active = selectedService === option.slug;
+        return (
           <Link
-            key={service._id}
-            href={`/reviews?service=${encodeURIComponent(service.slug)}`}
-            className={`rounded-full px-5 py-3 text-sm font-medium transition ${
-              selectedService === service.slug
-                ? 'bg-forest text-ivory'
-                : 'border border-sage/20 bg-ivory text-forest hover:bg-sage/10'
-            }`}
+            key={option.slug}
+            href={`/reviews?service=${encodeURIComponent(option.slug)}`}
+            scroll={false}
+            aria-current={active ? 'true' : undefined}
+            className={chip(active)}
           >
-            {service.title}
+            {displayTitle(option.title)} <span className={count(active)}>{option.count}</span>
           </Link>
-        ))}
-      </div>
-    </>
+        );
+      })}
+    </nav>
   );
 }

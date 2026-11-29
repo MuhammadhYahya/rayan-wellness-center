@@ -5,6 +5,8 @@ import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 
 import {
   BUSINESS_NAME,
+  DEVELOPER_NAME,
+  DEVELOPER_WHATSAPP_URL,
   EMAIL,
   LOCATION,
   NAV_LINKS,
@@ -133,8 +135,20 @@ export default async function Footer() {
           </div>
         </div>
 
-        <p className="mt-12 border-t border-line-dark pt-6 text-center text-sm text-ivory-muted">
+        {/* Copyright sits above the line; the developer credit is below it. Both centred. */}
+        <p className="mt-12 pb-5 text-center text-sm text-ivory-muted">
           © {new Date().getFullYear()} {BUSINESS_NAME} · {LOCATION}
+        </p>
+        <p className="border-t border-line-dark pt-5 text-center text-[0.8125rem] text-ivory-muted">
+          Developed by{' '}
+          <a
+            href={DEVELOPER_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-ivory underline-offset-4 transition-colors hover:text-sage hover:underline"
+          >
+            {DEVELOPER_NAME}
+          </a>
         </p>
       </div>
     </footer>

@@ -1,11 +1,13 @@
 // app/page.tsx
 import Link from 'next/link';
-import { ArrowRight, Star } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import Hero from '@/components/home/Hero';
 import Stats from '@/components/home/Stats';
 import ServicesGrid from '@/components/home/ServicesGrid';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
+import SectionHeading from '@/components/home/SectionHeading';
+import GoogleIcon from '@/components/icons/GoogleIcon';
 import GoogleReviewsWidget from '@/components/reviews/GoogleReviewsWidget';
 import GalleryPreview from '@/components/home/GalleryPreview';
 import Footer from '@/components/layout/Footer';
@@ -58,51 +60,52 @@ export default async function Home() {
       <Stats certificateCount={certificateCount} />
       <ServicesGrid services={services} />
       <WhyChooseUs certificateCount={certificateCount} />
-      {/* Reviews */}
-      <section aria-labelledby="reviews-title" className="bg-ivory py-[4.5rem] text-center lg:py-28">
+      {/* Reviews: links sit beside the heading on desktop, under the reviews on phones. */}
+      <section aria-labelledby="reviews-title" className="bg-ivory py-[4.5rem] lg:py-28">
         <div className="site-container">
-          <p className="eyebrow-lines text-xs font-medium uppercase tracking-[0.22em] text-moss">
-            Client stories
-          </p>
-          <h2 id="reviews-title" className="mt-3.5 font-display text-[clamp(2rem,3.5vw,3rem)] leading-[1.15] text-forest">
-            What Our Clients Say
-          </h2>
-          <p className="mx-auto mt-[1.125rem] max-w-[36rem] text-[clamp(1.0625rem,1.3vw,1.1875rem)] font-light leading-[1.85] text-charcoal/70">
-            Real reviews from our clients on Google.
-          </p>
+          <SectionHeading
+            id="reviews-title"
+            eyebrow="Client stories"
+            title="What Our Clients Say"
+            action={<ReviewLinks />}
+          />
 
-          <div className="mt-11 text-left">
+          <div className="mt-11 lg:mt-12">
             <GoogleReviewsWidget />
           </div>
 
-          {GOOGLE_REVIEW_URL && (
-            <div className="mt-8 flex justify-center">
-              <a
-                href={GOOGLE_REVIEW_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-full bg-forest px-8 py-4 text-lg font-medium text-white transition hover:bg-forest/90"
-              >
-                <Star className="h-5 w-5" aria-hidden="true" />
-                See Our Reviews on Google
-              </a>
-            </div>
-          )}
-
-          <div className="mt-[1.875rem]">
-            <Link
-              href="/reviews"
-              className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-moss transition-colors hover:text-forest"
-            >
-              Read client reviews
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+          <ReviewLinks className="mt-8 justify-center lg:hidden" />
         </div>
       </section>
 
       <GalleryPreview />
       <Footer />
     </main>
+  );
+}
+
+// "See our reviews on Google" + "Read client reviews", shown as one quiet row.
+function ReviewLinks({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${className}`}>
+      {GOOGLE_REVIEW_URL ? (
+        <a
+          href={GOOGLE_REVIEW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-5 py-2.5 text-[0.9375rem] font-medium text-forest transition-colors hover:border-moss"
+        >
+          <GoogleIcon className="h-[1.125rem] w-[1.125rem]" />
+          See our reviews on Google
+        </a>
+      ) : null}
+      <Link
+        href="/reviews"
+        className="inline-flex items-center gap-1.5 text-[0.9375rem] font-medium text-moss transition-colors hover:text-forest"
+      >
+        Read client reviews
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    </div>
   );
 }

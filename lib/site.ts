@@ -14,6 +14,10 @@ export const WHATSAPP_BOOKING_URL =
 // Built from the listing's CID so it's permanent. Empty hides the review buttons.
 export const GOOGLE_REVIEW_URL = 'https://www.google.com/maps?cid=9048964828986468069';
 
+// Website developer credit in the footer; opens a WhatsApp chat with KodeAtmos.
+export const DEVELOPER_NAME = 'KodeAtmos';
+export const DEVELOPER_WHATSAPP_URL = 'https://wa.me/94716105559';
+
 export const SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/share/1FfTLPn4Zj/',
   instagram: 'https://www.instagram.com/rayans_recovery_wellness_cener',

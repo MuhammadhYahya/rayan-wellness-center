@@ -25,22 +25,12 @@ export default function ReviewSubmissionForm({
   const [formRenderedAt] = useState(() => Date.now());
 
   return (
-    <div className="rounded-[2rem] border border-sage/15 bg-white p-8 shadow-[0_24px_80px_rgba(26,46,26,0.08)] md:p-10">
-      <div className="flex flex-col gap-3 border-b border-sage/15 pb-6">
-        <p className="text-sm uppercase tracking-[0.28em] text-moss">Leave a review</p>
-        <h2 className="font-display text-3xl text-forest md:text-4xl">
-          Share how your session felt
-        </h2>
-        <p className="max-w-2xl text-base leading-7 text-charcoal/70">
-          Tell future clients what helped you most. 
-        </p>
-      </div>
-
+    <div className="rounded-[2rem] border border-sage/15 bg-white p-6 shadow-[0_24px_80px_rgba(26,46,26,0.08)] sm:p-8 md:p-10">
       {!isSubmissionEnabled ? (
-        <div className="mt-8 rounded-[1.5rem] border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-900">
-          Review submissions are temporarily unavailable because `SANITY_WRITE_TOKEN`
-          is not configured for this site. Add a write-capable token to enable the
-          form again.
+        // Shown to visitors, so plain words (the cause is a missing SANITY_WRITE_TOKEN).
+        <div className="mb-8 rounded-[1.5rem] border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-900">
+          Sorry, the review form isn&apos;t working right now. Please try again later, or
+          leave your review on Google.
         </div>
       ) : null}
 
@@ -80,7 +70,7 @@ export default function ReviewSubmissionForm({
             setIsPending(false);
           }
         }}
-        className="mt-8 space-y-6"
+        className="space-y-6"
       >
         <input
           type="text"
