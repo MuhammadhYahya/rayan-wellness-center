@@ -6,6 +6,7 @@ import Hero from '@/components/home/Hero';
 import Stats from '@/components/home/Stats';
 import ServicesGrid from '@/components/home/ServicesGrid';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
+import GoogleReviewsWidget from '@/components/reviews/GoogleReviewsWidget';
 import GalleryPreview from '@/components/home/GalleryPreview';
 import Footer from '@/components/layout/Footer';
 import { getCertificateCount, getServices } from '@/lib/sanity/queries';
@@ -67,12 +68,15 @@ export default async function Home() {
             What Our Clients Say
           </h2>
           <p className="mx-auto mt-[1.125rem] max-w-[36rem] text-[clamp(1.0625rem,1.3vw,1.1875rem)] font-light leading-[1.85] text-charcoal/70">
-            Loved by athletes and wellness seekers across Sri Lanka — read their
-            stories, or see our reviews straight from Google.
+            Real reviews from our clients on Google.
           </p>
 
+          <div className="mt-11 text-left">
+            <GoogleReviewsWidget />
+          </div>
+
           {GOOGLE_REVIEW_URL && (
-            <div className="mt-11 flex justify-center">
+            <div className="mt-8 flex justify-center">
               <a
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"

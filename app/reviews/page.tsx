@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { MessageCircle, Star } from 'lucide-react';
 
 import Footer from '@/components/layout/Footer';
+import GoogleReviewsWidget from '@/components/reviews/GoogleReviewsWidget';
 import ReviewSubmissionForm from '@/components/reviews/ReviewSubmissionForm';
 import ReviewsFilter from '@/components/reviews/ReviewsFilter';
 import { getApprovedReviews, getServices } from '@/lib/sanity/queries';
@@ -58,6 +59,13 @@ export default async function ReviewsPage({ searchParams }: ReviewsPageProps) {
           </p>
         </div>
       </section>
+
+  {/* Google reviews (SociableKit) */}
+  <section className="px-5 pt-12 md:pt-16">
+    <div className="mx-auto max-w-5xl">
+      <GoogleReviewsWidget />
+    </div>
+  </section>
 
   <section className="px-5 py-12 md:py-16">
   <div className="mx-auto max-w-5xl">
