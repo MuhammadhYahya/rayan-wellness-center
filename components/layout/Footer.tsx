@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { AiFillTikTok } from 'react-icons/ai';
-import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 
 import {
   BUSINESS_NAME,
@@ -13,8 +13,6 @@ import {
   PHONE_DISPLAY,
   PHONE_TEL,
   SOCIAL_LINKS,
-  WHATSAPP_BOOKING_URL,
-  WHATSAPP_URL,
 } from '@/lib/site';
 import { getFooterServices } from '@/lib/sanity/queries';
 import { displayTitle, serviceAnchor } from '@/lib/service-display';
@@ -27,9 +25,14 @@ const socials = [
 ];
 
 // The "Our services" list comes from Sanity, so a service added there appears here
-// on its own. Each name links to that service on the Services page.
+// on its own. Each name links to that service on the Services page. Only a few
+// show here (full list is on the Services page) so this column stays about the
+// same height as "Quick links" and "Contact us".
+const FOOTER_SERVICES_SHOWN = 3;
+
 export default async function Footer() {
   const services = await getFooterServices();
+  const shownServices = services.slice(0, FOOTER_SERVICES_SHOWN);
 
   return (
     <footer id="site-footer" className="border-t border-line-dark bg-forest pb-[6.5rem] pt-[3.75rem] text-ivory lg:pb-7">
@@ -38,8 +41,7 @@ export default async function Footer() {
           <div className="col-span-2 sm:col-span-1">
             <Logo />
             <p className="mt-5 max-w-[26rem] text-[0.9375rem] leading-[1.75] text-ivory-muted">
-              Expert healing through sports massage, Thai massage therapy, and Hatha Yoga with
-              military precision and compassionate care.
+              Expert healing, compassionate care.
             </p>
             <div className="mt-6 flex gap-3">
               {socials.map(({ href, label, Icon }) => (
@@ -54,21 +56,12 @@ export default async function Footer() {
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </a>
               ))}
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-whatsapp text-white transition-colors hover:bg-[#00692d]"
-              >
-                <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
-              </a>
             </div>
           </div>
 
           <div>
             <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-sage">Quick links</h2>
-            <ul className="mt-[1.125rem] space-y-3 text-[0.9375rem] leading-normal">
+            <ul className="mt-[1.125rem] grid grid-cols-2 grid-rows-4 grid-flow-col gap-x-5 gap-y-3 text-[0.9375rem] leading-normal">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="transition-colors hover:text-sage">
@@ -82,8 +75,8 @@ export default async function Footer() {
           <div>
             <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-sage">Our services</h2>
             <ul className="mt-[1.125rem] space-y-3 text-[0.9375rem] leading-normal">
-              {services.length > 0 ? (
-                services.map((service) => (
+              {shownServices.length > 0 ? (
+                shownServices.map((service) => (
                   <li key={service._id}>
                     <Link href={`/services#${serviceAnchor(service)}`} className="transition-colors hover:text-sage">
                       {displayTitle(service.title)}
@@ -97,10 +90,19 @@ export default async function Footer() {
                   </Link>
                 </li>
               )}
+              <li>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1.5 font-medium text-sage transition-colors hover:text-white"
+                >
+                  See more
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="col-span-2 flex flex-col sm:col-span-1">
+          <div className="col-span-2 sm:col-span-1">
             <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-sage">Contact us</h2>
             <ul className="mt-[1.125rem] space-y-3.5 text-[0.9375rem] leading-normal">
               <li>
@@ -123,15 +125,6 @@ export default async function Footer() {
                 {LOCATION}
               </li>
             </ul>
-            <a
-              href={WHATSAPP_BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-whatsapp mt-[1.375rem] self-start"
-            >
-              <FaWhatsapp aria-hidden="true" />
-              Chat on WhatsApp
-            </a>
           </div>
         </div>
 
